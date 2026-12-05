@@ -1,0 +1,71 @@
+import { CartItem } from '../../types';
+
+export const requiresShipping = (items: CartItem[]): boolean => {
+  if (!items || items.length === 0) return false;
+  return items.some((item) => {
+    if (item.productType === 'PHYSICAL') return true;
+    if (item.productType === 'DIGITAL') return false;
+    const code = item.productCode?.toUpperCase() || '';
+    if (
+      code.startsWith('SALES') ||
+      item.productId === 4 ||
+      item.productId === 5 ||
+      item.productId === 6
+    ) {
+      return false;
+    }
+    return true;
+  });
+};
+
+export interface PaymentItemPayload {
+  productId: number;
+  quantity: number;
+}
+
+export interface ShippingPayload {
+  recipientName: string;
+  addressLine1: string;
+  addressLine2?: string;
+  commune: string;
+  city: string;
+  region: string;
+  postalCode?: string;
+  country: string;
+  phone: string;
+}
+
+export interface CheckoutFormData {
+  customerName: string;
+  customerPhone: string;
+  recipientSameAsCustomer: boolean;
+  recipientName: string;
+  addressLine1: string;
+  addressLine2?: string;
+  commune: string;
+  city: string;
+  region: string;
+  postalCode?: string;
+  country: string;
+  shippingPhone: string;
+}
+
+export interface PaymentRegisterPayload {
+  email: string;
+  transactionId: string;
+  amount: string;
+  currency?: string;
+  fecha: string;
+  items: PaymentItemPayload[];
+  customerName?: string;
+  customerPhone?: string;
+  shipping?: ShippingPayload;
+}
+
+export interface PaymentResult {
+  success: boolean;
+  transactionId: string;
+  amount: string;
+  responseData: unknown;
+}
+
