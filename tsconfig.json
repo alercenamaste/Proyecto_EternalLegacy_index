@@ -1,5 +1,6 @@
 {
   "files": [],
+<<<<<<< HEAD
   "references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.node.json" }],
   "compilerOptions": {
     "paths": {
@@ -12,4 +13,10 @@
     "noUnusedLocals": false,
     "strictNullChecks": false
   }
+=======
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+>>>>>>> 3f9a5808bf24157d15333ccf5751a0ab4ad9376b
 }

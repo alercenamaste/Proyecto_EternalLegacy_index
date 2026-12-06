@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Sans+Arabic:wght@300;400;500;600&display=swap');
 
 @tailwind base;
@@ -112,3 +113,8 @@
 .animate-fade-in { animation: fade-in 1.4s ease-out both; }
 .animate-float { animation: float 6s ease-in-out infinite; }
 .animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
+=======
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+>>>>>>> 3f9a5808bf24157d15333ccf5751a0ab4ad9376b

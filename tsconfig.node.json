@@ -14,8 +14,13 @@
 
     /* Linting */
     "strict": true,
+<<<<<<< HEAD
     "noUnusedLocals": false,
     "noUnusedParameters": false,
+=======
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+>>>>>>> 3f9a5808bf24157d15333ccf5751a0ab4ad9376b
     "noFallthroughCasesInSwitch": true
   },
   "include": ["vite.config.ts"]
