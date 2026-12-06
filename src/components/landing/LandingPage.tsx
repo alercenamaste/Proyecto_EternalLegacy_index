@@ -1,0 +1,303 @@
+import { Link } from "react-router-dom";
+import { Upload, Sparkles, QrCode, ScanLine, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Language, translations } from "@/content/translations";
+import { useDocumentLocale } from "@/hooks/useDocumentLocale";
+import { Navbar } from "@/components/common/Navbar";
+import { Footer } from "@/components/common/Footer";
+import hero from "@/assets/hero.jpg";
+import heroQrReemplazo from "@/assets/hero-qr-reemplazo.webp";
+import memory1 from "@/assets/memory1.jpg";
+import memory2 from "@/assets/memory2.jpg";
+import memory3 from "@/assets/memory3.jpg";
+import memory4 from "@/assets/memory4.jpg";
+import testimonial from "@/assets/testimonial.jpg";
+import testimonial1 from "@/assets/testimonial1.JPG";
+import testimonial2 from "@/assets/testimonial2.JPG";
+
+interface LandingPageProps {
+  lang: Language;
+}
+
+const stepIcons = [Upload, Sparkles, QrCode, ScanLine] as const;
+const galleryImages = [memory1, memory3, memory4, memory2] as const;
+const testimonialImages = [testimonial, testimonial1, testimonial2] as const;
+
+export const LandingPage = ({ lang }: LandingPageProps) => {
+  useDocumentLocale(lang, "home");
+  const t = translations[lang];
+
+  return (
+    <div dir={t.dir} className="min-h-screen bg-background">
+      {/* NAV */}
+      <Navbar lang={lang} variant="landing" />
+
+      {/* HERO */}
+      <header className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <img
+          src={hero}
+          alt={t.hero.imageAlt}
+          width={1920}
+          height={1280}
+          className="absolute inset-0 w-full h-full object-cover animate-fade-in"
+        />
+        <div className="absolute inset-0 gradient-hero" />
+        <div className="absolute inset-0 bg-background/30" />
+
+        <div className="relative container mx-auto px-6 text-center max-w-4xl pt-20">
+          <p className="text-sm tracking-[0.3em] uppercase text-muted-foreground mb-6 animate-fade-up">
+            {t.hero.eyebrow}
+          </p>
+          <h1
+            className="font-display text-5xl md:text-7xl lg:text-8xl leading-[1.05] text-foreground animate-fade-up"
+            style={{ animationDelay: "0.15s" }}
+          >
+            {t.hero.titleLine1}
+            <br />
+            <em className="text-primary font-light">{t.hero.titleHighlight}</em>
+            {t.hero.titleLine2Suffix}
+          </h1>
+          <p
+            className="mt-8 text-lg md:text-xl text-muted-foreground font-light max-w-2xl mx-auto animate-fade-up"
+            style={{ animationDelay: "0.3s" }}
+          >
+            {t.hero.subtitle}
+          </p>
+          <div
+            className="mt-10 flex flex-col sm:flex-row gap-4 justify-center animate-fade-up"
+            style={{ animationDelay: "0.45s" }}
+          >
+            <Button size="lg" className="rounded-full px-8 h-14 text-base shadow-soft group">
+              {t.hero.primaryCta}
+              <ArrowRight className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+            </Button>
+            <Button asChild size="lg" variant="ghost" className="rounded-full px-8 h-14 text-base">
+              <Link to={`/${lang}/como-funciona`}>{t.hero.secondaryCta}</Link>
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      {/* CÓMO FUNCIONA */}
+      <section id="como-funciona" className="py-32 container mx-auto px-6">
+        <div className="max-w-2xl mx-auto text-center mb-20">
+          <p className="text-sm tracking-[0.3em] uppercase text-primary mb-4">
+            {t.stepsSection.eyebrow}
+          </p>
+          <h2 className="font-display text-4xl md:text-6xl leading-tight">
+            {t.stepsSection.titleLine1}
+            <br />
+            <em className="text-primary/80">{t.stepsSection.titleHighlight}</em>
+          </h2>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {t.stepsSection.steps.map((s, i) => {
+            const StepIcon = stepIcons[i];
+            return (
+              <div
+                key={i}
+                className="group relative p-8 rounded-2xl bg-card border border-border/60 hover:border-primary/40 shadow-card hover:shadow-soft transition-smooth"
+              >
+                <div className="absolute top-6 end-6 font-display text-5xl text-primary/15">
+                  0{i + 1}
+                </div>
+                <div className="w-14 h-14 rounded-full gradient-soft flex items-center justify-center mb-6 group-hover:scale-110 transition-smooth">
+                  <StepIcon className="h-6 w-6 text-primary" strokeWidth={1.5} />
+                </div>
+                <h3 className="text-2xl mb-3">{s.title}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">{s.desc}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* SECCIÓN EMOCIONAL */}
+      <section className="py-32 gradient-soft">
+        <div className="container mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+          <div className="relative">
+            <img
+              src={memory1}
+              alt={t.legacySection.primaryImageAlt}
+              width={1024}
+              height={1280}
+              loading="lazy"
+              className="rounded-2xl shadow-soft w-full object-cover aspect-[4/5]"
+            />
+            <div className="absolute -bottom-8 -end-8 hidden md:block w-48 h-48 rounded-2xl overflow-hidden shadow-soft animate-float">
+              <img
+                src={memory3}
+                alt={t.legacySection.secondaryImageAlt}
+                width={400}
+                height={400}
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+          <div>
+            <p className="text-sm tracking-[0.3em] uppercase text-primary mb-4">
+              {t.legacySection.eyebrow}
+            </p>
+            <h2 className="font-display text-4xl md:text-6xl leading-tight mb-8">
+              {t.legacySection.titleLine1}
+              <br />
+              <em className="text-primary/80">{t.legacySection.titleHighlight}</em>
+            </h2>
+            <p className="text-lg text-muted-foreground font-light leading-relaxed mb-6">
+              {t.legacySection.paragraph1}
+            </p>
+            <p className="text-lg text-muted-foreground font-light leading-relaxed mb-10">
+              {t.legacySection.paragraph2}
+            </p>
+            <Button variant="outline" size="lg" className="rounded-full">
+              {t.legacySection.cta}
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* QR INTERACTIVA */}
+      <section className="py-32 container mx-auto px-6">
+        <div className="grid lg:grid-cols-2 gap-16 items-center max-w-6xl mx-auto">
+          <div className="order-2 lg:order-1">
+            <p className="text-sm tracking-[0.3em] uppercase text-primary mb-4">
+              {t.qrSection.eyebrow}
+            </p>
+            <h2 className="font-display text-4xl md:text-6xl leading-tight mb-8">
+              {t.qrSection.titleLine1}
+              <br />
+              <em className="text-primary/80">{t.qrSection.titleHighlight}</em>
+            </h2>
+            <p className="text-lg text-muted-foreground font-light leading-relaxed mb-8">
+              {t.qrSection.description}
+            </p>
+            <ul className="space-y-4 text-muted-foreground">
+              {t.qrSection.features.map((f) => (
+                <li key={f} className="flex items-center gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="order-1 lg:order-2 flex justify-center">
+            <div className="relative">
+              <div className="absolute inset-0 rounded-3xl gradient-warm blur-3xl opacity-60 animate-pulse-glow" />
+              <div className="relative p-10 rounded-3xl bg-card shadow-soft border border-border/60">
+                <div className="w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden flex items-center justify-center">
+                  <img
+                    src={heroQrReemplazo}
+                    alt={t.qrSection.qrAriaLabel}
+                    loading="lazy"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <p className="text-center mt-6 text-sm text-muted-foreground tracking-widest uppercase">
+                  {t.qrSection.scanLabel}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* GALERÍA */}
+      <section id="galeria" className="py-32 gradient-soft">
+        <div className="container mx-auto px-6">
+          <div className="max-w-2xl mx-auto text-center mb-16">
+            <p className="text-sm tracking-[0.3em] uppercase text-primary mb-4">
+              {t.gallerySection.eyebrow}
+            </p>
+            <h2 className="font-display text-4xl md:text-6xl leading-tight">
+              {t.gallerySection.titlePrefix}
+              <em className="text-primary/80">{t.gallerySection.titleHighlight}</em>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+            {galleryImages.map((src, i) => (
+              <div
+                key={i}
+                className={`group relative overflow-hidden rounded-2xl shadow-card hover:shadow-soft transition-smooth ${
+                  i % 3 === 0 ? "aspect-[3/4]" : "aspect-square"
+                } ${i === 1 ? "lg:translate-y-8" : ""} ${i === 3 ? "lg:translate-y-8" : ""}`}
+              >
+                <img
+                  src={src}
+                  alt={t.gallerySection.imageAlts[i]}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-smooth group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-foreground/40 to-transparent opacity-0 group-hover:opacity-100 transition-smooth" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TESTIMONIOS */}
+      <section id="testimonios" className="py-32 container mx-auto px-6">
+        <div className="max-w-2xl mx-auto text-center mb-16">
+          <p className="text-sm tracking-[0.3em] uppercase text-primary mb-4">
+            {t.testimonialsSection.eyebrow}
+          </p>
+          <h2 className="font-display text-4xl md:text-6xl leading-tight">
+            {t.testimonialsSection.titlePrefix}
+            <em className="text-primary/80">{t.testimonialsSection.titleHighlight}</em>
+          </h2>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {t.testimonialsSection.items.map((item, i) => (
+            <article
+              key={i}
+              className="p-8 rounded-2xl bg-card border border-border/60 shadow-card hover:shadow-soft transition-smooth"
+            >
+              <div className="flex items-center gap-4 mb-6">
+                <img
+                  src={testimonialImages[i]}
+                  alt={item.name}
+                  loading="lazy"
+                  width={56}
+                  height={56}
+                  className="w-14 h-14 rounded-full object-cover object-center shrink-0"
+                />
+                <div>
+                  <p className="font-medium">{item.name}</p>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wider">{item.role}</p>
+                </div>
+              </div>
+              <p className="font-display text-xl leading-relaxed italic text-foreground/80">
+                “{item.text}”
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-32 px-6">
+        <div className="container mx-auto max-w-4xl text-center p-12 md:p-20 rounded-3xl gradient-warm shadow-soft">
+          <h2 className="font-display text-4xl md:text-6xl leading-tight mb-6">
+            {t.ctaSection.titleLine1}
+            <br />
+            <em>{t.ctaSection.titleHighlight}</em>
+          </h2>
+          <p className="text-lg text-foreground/70 mb-10 max-w-xl mx-auto">
+            {t.ctaSection.description}
+          </p>
+          <Button size="lg" className="rounded-full px-10 h-14 text-base shadow-soft group">
+            {t.ctaSection.button}
+            <ArrowRight className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+          </Button>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <Footer lang={lang} variant="landing" />
+    </div>
+  );
+};
