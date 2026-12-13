@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm minimal memorial palette */
+    --background: 36 30% 97%;        /* warm white */
+    --foreground: 215 25% 22%;       /* deep soft slate */
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 22%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 22%;
+
+    --primary: 212 38% 48%;          /* soft serene blue */
+    --primary-foreground: 36 40% 98%;
+    --primary-soft: 210 45% 88%;
+
+    --secondary: 34 30% 92%;         /* beige */
+    --secondary-foreground: 215 25% 22%;
+
+    --muted: 30 20% 94%;
+    --muted-foreground: 215 15% 45%;
+
+    --accent: 32 45% 82%;            /* warm sand */
+    --accent-foreground: 215 25% 22%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 20% 88%;
+    --input: 30 20% 88%;
+    --ring: 212 38% 48%;
+
+    --radius: 1rem;
+
+    --gradient-hero: linear-gradient(180deg, hsl(36 30% 97% / 0) 0%, hsl(36 30% 97% / 0.65) 55%, hsl(36 30% 97%) 100%);
+    --gradient-soft: linear-gradient(135deg, hsl(210 45% 94%) 0%, hsl(34 35% 93%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(32 45% 88%) 0%, hsl(210 45% 90%) 100%);
+
+    --shadow-soft: 0 20px 60px -20px hsl(215 30% 30% / 0.15);
+    --shadow-card: 0 8px 30px -10px hsl(215 30% 30% / 0.1);
+    --shadow-glow: 0 0 80px hsl(212 50% 70% / 0.35);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .gradient-soft { background: var(--gradient-soft); }
+  .gradient-warm { background: var(--gradient-warm); }
+  .gradient-hero { background: var(--gradient-hero); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .transition-smooth { transition: all 0.6s var(--transition-smooth); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 40px hsl(212 50% 70% / 0.3); }
+  50% { box-shadow: 0 0 80px hsl(212 50% 70% / 0.6); }
+}
+
+.animate-fade-up { animation: fade-up 1s var(--transition-smooth) both; }
+.animate-fade-in { animation: fade-in 1.4s ease-out both; }
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
