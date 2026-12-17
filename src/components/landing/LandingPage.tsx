@@ -13,7 +13,10 @@ import memory1 from "@/assets/memory1.jpg";
 import memory2 from "@/assets/memory2.jpg";
 import memory3 from "@/assets/memory3.jpg";
 import memory4 from "@/assets/memory4.jpg";
+import qr01 from "@/assets/qr01.jpg";
 import testimonial from "@/assets/testimonial.jpg";
+import testimonial1 from "@/assets/testimonial1.JPG?url";
+import testimonial2 from "@/assets/testimonial2.JPG?url";
 
 interface LandingPageProps {
   lang: Language;
@@ -21,6 +24,7 @@ interface LandingPageProps {
 
 const STEP_ICONS = [Upload, Sparkles, QrCode, ScanLine] as const;
 const GALLERY_IMAGES = [memory1, memory3, memory4, memory2] as const;
+const TESTIMONIAL_IMAGES = [testimonial, testimonial1, testimonial2] as const;
 
 export const LandingPage = ({ lang }: LandingPageProps) => {
   const t = TRANSLATIONS[lang];
@@ -208,29 +212,12 @@ export const LandingPage = ({ lang }: LandingPageProps) => {
               <div className="absolute inset-0 rounded-3xl gradient-warm blur-3xl opacity-60 animate-pulse-glow" />
               <div className="relative p-10 rounded-3xl bg-card shadow-soft border border-border/60">
                 <div className="w-64 h-64 md:w-80 md:h-80 bg-foreground rounded-2xl p-5 flex items-center justify-center">
-                  <svg
-                    viewBox="0 0 100 100"
-                    className="w-full h-full text-background"
-                    fill="currentColor"
-                    role="img"
-                    aria-label={t.qrSection.qrAriaLabel}
-                  >
-                    {Array.from({ length: 13 }).map((_, r) =>
-                      Array.from({ length: 13 }).map((_, c) => {
-                        const seed = (r * 7 + c * 13) % 5;
-                        if (seed < 2) {
-                          return <rect key={`${r}-${c}`} x={c * 7 + 4} y={r * 7 + 4} width={6} height={6} rx={1.2} />;
-                        }
-                        return null;
-                      }),
-                    )}
-                    <rect x="4" y="4" width="22" height="22" rx="3" fill="none" stroke="currentColor" strokeWidth="3" />
-                    <rect x="11" y="11" width="8" height="8" rx="1.5" />
-                    <rect x="74" y="4" width="22" height="22" rx="3" fill="none" stroke="currentColor" strokeWidth="3" />
-                    <rect x="81" y="11" width="8" height="8" rx="1.5" />
-                    <rect x="4" y="74" width="22" height="22" rx="3" fill="none" stroke="currentColor" strokeWidth="3" />
-                    <rect x="11" y="81" width="8" height="8" rx="1.5" />
-                  </svg>
+                  <img
+                    src={qr01}
+                    alt={t.qrSection.qrAriaLabel}
+                    loading="lazy"
+                    className="w-full h-full object-cover rounded-xl"
+                  />
                 </div>
                 <p
                   className={
@@ -297,7 +284,7 @@ export const LandingPage = ({ lang }: LandingPageProps) => {
             >
               <div className="flex items-center gap-4 mb-6">
                 <img
-                  src={testimonial}
+                  src={TESTIMONIAL_IMAGES[i]}
                   alt={item.name}
                   loading="lazy"
                   width={56}
